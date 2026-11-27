@@ -2,7 +2,7 @@
 require __DIR__ . '/../_bootstrap.php';
 require_post();
 $body = request_json(); $email = filter_var($body['email'] ?? '', FILTER_VALIDATE_EMAIL); $username = is_string($body['username'] ?? null) ? trim($body['username']) : ''; $password = is_string($body['password'] ?? null) ? $body['password'] : '';
-if (!$email && $username !== '') send_json(['error' => 'Username authentication requires the Supabase profiles table. This deployment accepts the account email while that table is being connected.'], 422);
+if (!$email && $username !== '') { [$lookupStatus, $lookup] = supabase_rpc('get_email_for_username', ['candidate' => $username]); $email = is_string($lookup) ? $lookup : ''; }
 if (!$email || $password === '') send_json(['error' => 'Invalid email or password.'], 401);
 [$status, $result] = supabase_request('/auth/v1/token?grant_type=password', ['email' => $email, 'password' => $password]);
 if ($status >= 400 || empty($result['access_token'])) send_json(['error' => 'Invalid email or password.'], 401);

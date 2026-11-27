@@ -29,4 +29,9 @@ function supabase_request(string $path, array $body): array {
     $ch = curl_init(rtrim($base, '/') . $path); curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_POST => true, CURLOPT_POSTFIELDS => json_encode($body), CURLOPT_HTTPHEADER => ['Content-Type: application/json', "apikey: {$key}", "Authorization: Bearer {$key}"], CURLOPT_TIMEOUT => 10]);
     $response = curl_exec($ch); $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch); $decoded = json_decode(is_string($response) ? $response : '', true); return [$status, is_array($decoded) ? $decoded : []];
 }
+function supabase_rpc(string $function, array $body): array {
+    $base = env_value('SUPABASE_URL'); $key = env_value('SUPABASE_ANON_KEY'); if (!$base || !$key) send_json(['error' => 'Service unavailable'], 503);
+    $ch = curl_init(rtrim($base, '/') . '/rest/v1/rpc/' . rawurlencode($function)); curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_POST => true, CURLOPT_POSTFIELDS => json_encode($body), CURLOPT_HTTPHEADER => ['Content-Type: application/json', "apikey: {$key}", "Authorization: Bearer {$key}"], CURLOPT_TIMEOUT => 10]);
+    $response = curl_exec($ch); $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch); return [$status, json_decode(is_string($response) ? $response : '', true)];
+}
 bootstrap_headers();
