@@ -1,4 +1,5 @@
 const isAdmin = document.body.dataset.role === 'admin';
+if (isAdmin) { document.querySelector('.topbar h1')?.replaceChildren(document.createTextNode('Good evening, Klan Member.')); document.querySelector('.workspace strong')?.replaceChildren(document.createTextNode('Klan Member')); }
 const state = { store: JSON.parse(localStorage.getItem('nook-store') || 'null') };
 const toast = (message) => { const node = document.createElement('div'); node.className = 'toast'; node.textContent = message; document.body.appendChild(node); setTimeout(() => node.remove(), 2600); };
 document.querySelectorAll('[data-nav]').forEach((item) => item.addEventListener('click', () => { document.querySelectorAll('[data-nav]').forEach((i) => i.classList.remove('active')); item.classList.add('active'); toast(`${item.textContent.trim()} selected`); }));
