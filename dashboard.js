@@ -1,5 +1,5 @@
 const isAdmin = document.body.dataset.role === 'admin';
-const navRoutes = isAdmin ? ['/admin', '/admin-users', '/admin-stores', '/admin-payments', '/admin-analytics', '/admin-settings'] : ['/owner', '/products', '/setup', '/owner-orders', '/owner-analytics', '/owner-settings'];
+const navRoutes = isAdmin ? ['/admin', '/admin-users', '/admin-stores', '/admin-payments', '/admin-analytics', '/admin-settings'] : ['/owner', '/owner-products', '/owner-orders', '/owner-audience', '/owner-analytics', '/owner-settings'];
 document.querySelectorAll('[data-nav]').forEach((item, index) => {
   const link = document.createElement('a'); link.className = item.className; link.href = navRoutes[index] || '#'; link.innerHTML = item.innerHTML; item.replaceWith(link);
 });
@@ -9,6 +9,7 @@ logout.addEventListener('click', () => { sessionStorage.clear(); window.location
 document.querySelector('[data-create-store]')?.addEventListener('click', () => { window.location.href = '/setup'; });
 if (isAdmin) { document.querySelector('.topbar h1')?.replaceChildren(document.createTextNode('Good evening, Klan Member.')); document.querySelector('.workspace strong')?.replaceChildren(document.createTextNode('Klan Member')); }
 if (isAdmin) { document.querySelectorAll('.stat-value').forEach((node) => node.textContent = '—'); document.querySelectorAll('.stat .trend').forEach((node) => node.textContent = 'Live data pending'); }
+if (!isAdmin) { document.querySelectorAll('.stat-value').forEach((node) => { if (!node.hasAttribute('data-store-status')) node.textContent = '—'; }); document.querySelectorAll('.stat .trend').forEach((node) => node.textContent = 'Live data pending'); }
 document.querySelector('[data-export]')?.addEventListener('click', () => {
   const rows = isAdmin ? 'Metric,Value\nTotal users,live\nActive users,live\nPaid revenue,live' : 'Metric,Value\nRevenue,live\nVisitors,live\nOrders,live';
   const blob = new Blob([rows], {type:'text/csv'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${isAdmin ? 'nook-admin' : 'nook-store'}-report.csv`; a.click(); URL.revokeObjectURL(a.href);

@@ -9,5 +9,10 @@
     { "source": "/admin-analytics", "destination": "/admin-section.html" },
     { "source": "/admin-settings", "destination": "/admin-section.html" },
     { "source": "/owner", "destination": "/owner.html" }
+    ,{ "source": "/owner-products", "destination": "/owner-section.html" }
+    ,{ "source": "/owner-orders", "destination": "/owner-section.html" }
+    ,{ "source": "/owner-audience", "destination": "/owner-section.html" }
+    ,{ "source": "/owner-analytics", "destination": "/owner-section.html" }
+    ,{ "source": "/owner-settings", "destination": "/owner-section.html" }
   ]
 }
