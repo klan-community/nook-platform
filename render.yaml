@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: nook-backend
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health.php
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: FRONTEND_ORIGIN
+        value: https://nook-platform.vercel.app
+      - key: SESSION_COOKIE_NAME
+        value: __Host-nook_session
