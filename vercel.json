@@ -3,6 +3,11 @@
     { "source": "/login", "destination": "/login.html" },
     { "source": "/register", "destination": "/register.html" },
     { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/admin-users", "destination": "/admin-section.html" },
+    { "source": "/admin-stores", "destination": "/admin-section.html" },
+    { "source": "/admin-payments", "destination": "/admin-section.html" },
+    { "source": "/admin-analytics", "destination": "/admin-section.html" },
+    { "source": "/admin-settings", "destination": "/admin-section.html" },
     { "source": "/owner", "destination": "/owner.html" }
   ]
 }
