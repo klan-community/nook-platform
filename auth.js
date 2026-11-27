@@ -14,7 +14,7 @@ document.querySelectorAll('form[data-auth]').forEach((form) => {
       const response = await fetch(API_BASE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...payload, route: form.dataset.auth.includes('register') ? 'register' : 'login' }) });
       const result = await response.json(); if (!response.ok) throw new Error(result.error || 'Something went wrong.');
       if (message) message.textContent = form.dataset.auth.includes('register') ? 'Account created. Check your email to confirm your account.' : 'Logged in successfully.';
-      if (form.dataset.auth.includes('login')) setTimeout(() => { window.location.href = `${API_BASE}/owner.php`; }, 600);
+      if (form.dataset.auth.includes('login')) setTimeout(() => { window.location.href = '/owner'; }, 600);
     } catch (error) { if (message) message.textContent = error.message; }
     finally { button.disabled = false; button.textContent = form.dataset.auth.includes('register') ? 'Create account' : 'Log in'; }
   });
