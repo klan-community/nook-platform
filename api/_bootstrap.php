@@ -34,4 +34,11 @@ function supabase_rpc(string $function, array $body): array {
     $ch = curl_init(rtrim($base, '/') . '/rest/v1/rpc/' . rawurlencode($function)); curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_POST => true, CURLOPT_POSTFIELDS => json_encode($body), CURLOPT_HTTPHEADER => ['Content-Type: application/json', "apikey: {$key}", "Authorization: Bearer {$key}"], CURLOPT_TIMEOUT => 10]);
     $response = curl_exec($ch); $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch); return [$status, json_decode(is_string($response) ? $response : '', true)];
 }
+function supabase_table(string $table, string $method = 'GET', ?array $body = null, string $query = ''): array {
+    start_app_session(); $base = env_value('SUPABASE_URL'); $key = env_value('SUPABASE_ANON_KEY'); $token = $_SESSION['access_token'] ?? null;
+    if (!$base || !$key || !$token) send_json(['error' => 'Authentication required'], 401);
+    $ch = curl_init(rtrim($base, '/') . '/rest/v1/' . rawurlencode($table) . $query); $headers = ['Content-Type: application/json', 'apikey: ' . $key, 'Authorization: Bearer ' . $token, 'Prefer: return=representation'];
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER=>true, CURLOPT_CUSTOMREQUEST=>$method, CURLOPT_HTTPHEADER=>$headers, CURLOPT_TIMEOUT=>10]); if ($body !== null) curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($body));
+    $response = curl_exec($ch); $status=(int)curl_getinfo($ch,CURLINFO_HTTP_CODE); curl_close($ch); $data=json_decode(is_string($response)?$response:'',true); return [$status,is_array($data)?$data:[]];
+}
 bootstrap_headers();

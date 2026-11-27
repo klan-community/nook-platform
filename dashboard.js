@@ -1,4 +1,5 @@
 const isAdmin = document.body.dataset.role === 'admin';
+document.querySelectorAll('[data-create-store]').forEach((button) => button.addEventListener('click', (event) => { event.preventDefault(); window.location.href = 'setup.php'; }));
 if (isAdmin) { document.querySelector('.topbar h1')?.replaceChildren(document.createTextNode('Good evening, Klan Member.')); document.querySelector('.workspace strong')?.replaceChildren(document.createTextNode('Klan Member')); }
 const state = { store: JSON.parse(localStorage.getItem('nook-store') || 'null') };
 const toast = (message) => { const node = document.createElement('div'); node.className = 'toast'; node.textContent = message; document.body.appendChild(node); setTimeout(() => node.remove(), 2600); };
