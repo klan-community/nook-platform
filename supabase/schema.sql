@@ -34,3 +34,17 @@ returns text language sql security definer set search_path = public as $$
 $$;
 revoke all on function public.get_email_for_username(text) from public;
 grant execute on function public.get_email_for_username(text) to anon, authenticated;
+
+create table if not exists public.storefronts (
+  id uuid primary key default gen_random_uuid(), owner_id uuid not null references auth.users(id) on delete cascade,
+  name text not null, slug text not null unique, template text not null default 'gazu', description text,
+  created_at timestamptz not null default now(), updated_at timestamptz not null default now()
+);
+create table if not exists public.products (
+  id uuid primary key default gen_random_uuid(), storefront_id uuid not null references public.storefronts(id) on delete cascade,
+  owner_id uuid not null references auth.users(id) on delete cascade, name text not null, slug text not null,
+  description text, price numeric(12,2) not null default 0, image_url text, created_at timestamptz not null default now(), updated_at timestamptz not null default now(), unique(storefront_id, slug)
+);
+alter table public.storefronts enable row level security; alter table public.products enable row level security;
+create policy "owners manage storefronts" on public.storefronts for all using (auth.uid() = owner_id) with check (auth.uid() = owner_id);
+create policy "owners manage products" on public.products for all using (auth.uid() = owner_id) with check (auth.uid() = owner_id);
