@@ -1,5 +1,9 @@
 const API_BASE = 'https://nook-platform-s9st.onrender.com';
 document.querySelectorAll('form[data-auth]').forEach((form) => {
+  if (form.dataset.auth.includes('register') && !form.querySelector('[name="username"]')) { const field=document.createElement('div'); field.className='field'; field.innerHTML='<label for="register-username">Username</label><input id="register-username" name="username" type="text" placeholder="your username" autocomplete="username" minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+" required>'; form.querySelector('[name="email"]')?.closest('.field')?.before(field); }
+  if (form.dataset.auth.includes('login')) { const input=form.querySelector('[name="email"]'); const label=form.querySelector('label[for="email"]'); if(input){input.name='username'; input.type='text'; input.id='username'; input.placeholder='your username'; input.autocomplete='username';} if(label){label.htmlFor='username'; label.textContent='Username';} }
+});
+document.querySelectorAll('form[data-auth]').forEach((form) => {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const button = form.querySelector('button[type="submit"]');
@@ -10,7 +14,7 @@ document.querySelectorAll('form[data-auth]').forEach((form) => {
       const response = await fetch(`${API_BASE}${form.dataset.auth}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include', body: JSON.stringify(payload) });
       const result = await response.json(); if (!response.ok) throw new Error(result.error || 'Something went wrong.');
       if (message) message.textContent = form.dataset.auth.includes('register') ? 'Account created. Check your email to confirm your account.' : 'Logged in successfully.';
-      if (form.dataset.auth.includes('login')) setTimeout(() => { window.location.href = 'index.html'; }, 600);
+      if (form.dataset.auth.includes('login')) setTimeout(() => { window.location.href = `${API_BASE}/owner.php`; }, 600);
     } catch (error) { if (message) message.textContent = error.message; }
     finally { button.disabled = false; button.textContent = form.dataset.auth.includes('register') ? 'Create account' : 'Log in'; }
   });

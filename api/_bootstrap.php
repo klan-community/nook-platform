@@ -10,6 +10,19 @@ function bootstrap_headers(): void {
     if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') send_json([], 204);
 }
 function require_post(): void { if ($_SERVER['REQUEST_METHOD'] !== 'POST') send_json(['error' => 'Method not allowed'], 405); }
+function start_app_session(): void {
+    session_name(env_value('SESSION_COOKIE_NAME', '__Host-nook_session'));
+    session_set_cookie_params(['httponly' => true, 'secure' => true, 'samesite' => 'Lax', 'path' => '/']);
+    if (session_status() !== PHP_SESSION_ACTIVE) session_start();
+}
+function require_dashboard_role(string $role): array {
+    start_app_session();
+    if (($_SESSION['role'] ?? '') !== $role) {
+        header('Location: ' . ($role === 'admin' ? '/login.html?admin=1' : '/login.html'));
+        exit;
+    }
+    return $_SESSION;
+}
 function request_json(): array { $body = json_decode(file_get_contents('php://input') ?: '{}', true); return is_array($body) ? $body : []; }
 function supabase_request(string $path, array $body): array {
     $base = env_value('SUPABASE_URL'); $key = env_value('SUPABASE_ANON_KEY'); if (!$base || !$key) send_json(['error' => 'Service unavailable'], 503);
