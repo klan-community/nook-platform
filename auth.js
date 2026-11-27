@@ -1,4 +1,4 @@
-const API_BASE = 'https://nook-platform-s9st.onrender.com';
+const API_BASE = 'https://ondifrdcaikjmmfraiox.supabase.co/functions/v1/auth';
 document.querySelectorAll('form[data-auth]').forEach((form) => {
   if (form.dataset.auth.includes('register') && !form.querySelector('[name="username"]')) { const field=document.createElement('div'); field.className='field'; field.innerHTML='<label for="register-username">Username</label><input id="register-username" name="username" type="text" placeholder="your username" autocomplete="username" minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+" required>'; form.querySelector('[name="email"]')?.closest('.field')?.before(field); }
   if (form.dataset.auth.includes('login')) { const input=form.querySelector('[name="email"]'); const label=form.querySelector('label[for="email"]'); if(input){input.name='username'; input.type='text'; input.id='username'; input.placeholder='your username'; input.autocomplete='username';} if(label){label.htmlFor='username'; label.textContent='Username';} }
@@ -11,7 +11,7 @@ document.querySelectorAll('form[data-auth]').forEach((form) => {
     const payload = Object.fromEntries(new FormData(form).entries());
     button.disabled = true; button.textContent = 'Please wait…'; if (message) message.textContent = '';
     try {
-      const response = await fetch(`${API_BASE}${form.dataset.auth}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include', body: JSON.stringify(payload) });
+      const response = await fetch(API_BASE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...payload, route: form.dataset.auth.includes('register') ? 'register' : 'login' }) });
       const result = await response.json(); if (!response.ok) throw new Error(result.error || 'Something went wrong.');
       if (message) message.textContent = form.dataset.auth.includes('register') ? 'Account created. Check your email to confirm your account.' : 'Logged in successfully.';
       if (form.dataset.auth.includes('login')) setTimeout(() => { window.location.href = `${API_BASE}/owner.php`; }, 600);
