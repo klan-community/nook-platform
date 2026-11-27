@@ -10,6 +10,9 @@ document.querySelector('[data-create-store]')?.addEventListener('click', () => {
 if (isAdmin) { document.querySelector('.topbar h1')?.replaceChildren(document.createTextNode('Good evening, Klan Member.')); document.querySelector('.workspace strong')?.replaceChildren(document.createTextNode('Klan Member')); }
 if (isAdmin) { document.querySelectorAll('.stat-value').forEach((node) => node.textContent = '—'); document.querySelectorAll('.stat .trend').forEach((node) => node.textContent = 'Live data pending'); }
 if (!isAdmin) { document.querySelectorAll('.stat-value').forEach((node) => { if (!node.hasAttribute('data-store-status')) node.textContent = '—'; }); document.querySelectorAll('.stat .trend').forEach((node) => node.textContent = 'Live data pending'); }
+document.querySelectorAll('.chart-wrap').forEach((wrap) => { wrap.innerHTML = '<div class="empty live-placeholder">Live chart data will appear when the protected metrics query is connected.</div>'; });
+document.querySelectorAll('.approval-list,.activity-list').forEach((list) => { list.innerHTML = '<div class="empty live-placeholder">No live records loaded.</div>'; });
+document.querySelectorAll('.bar-chart,.bar-labels').forEach((node) => node.remove());
 document.querySelector('[data-export]')?.addEventListener('click', () => {
   const rows = isAdmin ? 'Metric,Value\nTotal users,live\nActive users,live\nPaid revenue,live' : 'Metric,Value\nRevenue,live\nVisitors,live\nOrders,live';
   const blob = new Blob([rows], {type:'text/csv'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${isAdmin ? 'nook-admin' : 'nook-store'}-report.csv`; a.click(); URL.revokeObjectURL(a.href);
