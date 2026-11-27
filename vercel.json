@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    { "source": "/", "destination": "https://nook-platform-s9st.onrender.com/index.php", "permanent": false },
+    { "source": "/index.html", "destination": "https://nook-platform-s9st.onrender.com/index.php", "permanent": false },
+    { "source": "/login.html", "destination": "https://nook-platform-s9st.onrender.com/login.php", "permanent": false },
+    { "source": "/register.html", "destination": "https://nook-platform-s9st.onrender.com/register.php", "permanent": false },
+    { "source": "/admin.html", "destination": "https://nook-platform-s9st.onrender.com/admin.php", "permanent": false },
+    { "source": "/owner.html", "destination": "https://nook-platform-s9st.onrender.com/owner.php", "permanent": false }
+  ]
+}
