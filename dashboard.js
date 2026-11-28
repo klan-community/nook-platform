@@ -13,6 +13,7 @@ if (!isAdmin) { document.querySelectorAll('.stat-value').forEach((node) => { if 
 document.querySelectorAll('.chart-wrap').forEach((wrap) => { wrap.innerHTML = '<div class="empty live-placeholder">Live chart data will appear when the protected metrics query is connected.</div>'; });
 document.querySelectorAll('.approval-list,.activity-list').forEach((list) => { list.innerHTML = '<div class="empty live-placeholder">No live records loaded.</div>'; });
 document.querySelectorAll('.bar-chart,.bar-labels').forEach((node) => node.remove());
+if (isAdmin) { const body=document.querySelector('.data-table tbody'); if (body) body.innerHTML='<tr><td colspan="6" class="empty">User directory will populate from the protected profiles query.</td></tr>'; }
 document.querySelector('[data-export]')?.addEventListener('click', () => {
   const rows = isAdmin ? 'Metric,Value\nTotal users,live\nActive users,live\nPaid revenue,live' : 'Metric,Value\nRevenue,live\nVisitors,live\nOrders,live';
   const blob = new Blob([rows], {type:'text/csv'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${isAdmin ? 'nook-admin' : 'nook-store'}-report.csv`; a.click(); URL.revokeObjectURL(a.href);
