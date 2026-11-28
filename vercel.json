@@ -14,5 +14,7 @@
     ,{ "source": "/owner-audience", "destination": "/owner-section.html" }
     ,{ "source": "/owner-analytics", "destination": "/owner-section.html" }
     ,{ "source": "/owner-settings", "destination": "/owner-section.html" }
+    ,{ "source": "/setup", "destination": "/setup.html" }
+    ,{ "source": "/storefront", "destination": "/storefront.html" }
   ]
 }
